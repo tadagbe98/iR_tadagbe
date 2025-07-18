@@ -295,17 +295,15 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 
-    <!-- Floating Action Button -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/chatbotMicButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@android:drawable/ic_btn_speak_now"
         android:contentDescription="Activer le microphone du chatbot"
         android:layout_margin="16dp"
-        app:backgroundTint="#444444"
+        app:srcCompat="@drawable/mic_icon"
+        app:backgroundTint="#2E2D2D"
         app:tint="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>
