@@ -5,305 +5,726 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:background="#F5F5F5"
+    android:background="@color/ir_bg"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     tools:context=".MainActivity">
 
     <ScrollView
+        android:id="@+id/scrollView"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:overScrollMode="never"
+        android:fillViewport="true"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="80dp">
+            android:orientation="vertical"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
 
-            <!-- Logo Card -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/logoCardView"
-                android:layout_width="0dp"
+            <!-- HEADER -->
+            <LinearLayout
+                android:id="@+id/headerLayout"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginTop="8dp"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="#D3D3D3"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/>
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="16dp">
 
-            <!-- Status Card -->
+                <TextView
+                    android:id="@+id/tvDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/today_date"
+                    android:textSize="15sp"
+                    android:textColor="@color/ir_purple_400"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="4dp">
+
+                    <TextView
+                        android:id="@+id/tvGreeting"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/welcome_greeting"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/ir_text_title" />
+
+                    <TextView
+                        android:id="@+id/tvAvatar"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:gravity="center"
+                        android:text="TL"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/ir_purple_800"
+                        android:background="@drawable/bg_avatar"
+                        android:elevation="2dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- CARTE SCORE PRINCIPAL -->
             <androidx.cardview.widget.CardView
-                android:id="@+id/statusCardView"
-                android:layout_width="0dp"
+                android:id="@+id/cardScore"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginTop="8dp"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="#D3D3D3"
-                app:layout_constraintTop_toBottomOf="@id/logoCardView"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
+                android:layout_marginStart="18dp"
+                android:layout_marginEnd="18dp"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/ir_card_bg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="20dp"
+                    android:gravity="center_vertical">
+
+                    <!-- Jauge circulaire -->
+                    <FrameLayout
+                        android:layout_width="100dp"
+                        android:layout_height="100dp">
+
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/scoreGauge"
+                            android:layout_width="100dp"
+                            android:layout_height="100dp"
+                            android:layout_gravity="center"
+                            app:indicatorColor="@color/ir_purple_400"
+                            app:trackColor="@color/ir_purple_50"
+                            app:trackThickness="9dp"
+                            app:indicatorSize="100dp"
+                            android:progress="75" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center">
+
+                            <TextView
+                                android:id="@+id/tvScoreValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="247"
+                                android:textSize="28sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/ir_text_title"
+                                android:lineHeight="32sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/unit_um"
+                                android:textSize="13sp"
+                                android:textColor="@color/ir_purple_400" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <!-- Info score -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="24dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/score_label"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/ir_purple_400"
+                            android:letterSpacing="0.05"
+                            android:textAllCaps="true" />
+
+                        <TextView
+                            android:id="@+id/tvScoreLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/score_normal"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/ir_text_title"
+                            android:layout_marginTop="6dp"
+                            android:layout_marginBottom="12dp" />
+
+                        <TextView
+                            android:id="@+id/tvScoreBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="+12 vs hier"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/ir_ok_text"
+                            android:background="@drawable/bg_badge_ok"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- SECTION MESURES TEMPS REEL -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="12dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/section_realtime"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/ir_text_title" />
+
+                <TextView
+                    android:id="@+id/seeAllTrends"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:minHeight="48dp"
+                    android:padding="12dp"
+                    android:text="@string/section_see_all"
+                    android:textColor="@color/ir_purple_400"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- CARTE GRAPHIQUE -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardChart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="18dp"
+                android:layout_marginEnd="18dp"
+                android:layout_marginBottom="18dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/ir_card_bg">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="16dp">
 
-                    <TextView
-                        android:id="@+id/chatbotTextView"
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/realtimeChart"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Bienvenue ! Connectez-vous à iR pour commencer"
-                        android:textSize="16sp"
-                        android:textColor="#000000"
-                        android:layout_marginTop="8dp"
-                        android:textAlignment="center" />
-                    <ProgressBar
-                        android:id="@+id/progressBar"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="8dp"
-                        android:visibility="gone" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
+                        android:layout_height="180dp"
+                        android:background="@color/ir_card_bg" />
 
-            <!-- Line Chart -->
-            <com.github.mikephil.charting.charts.LineChart
-                android:id="@+id/ldrChart"
-                android:layout_width="0dp"
-                android:layout_height="200dp"
-                android:layout_marginTop="16dp"
-                android:background="#FFFFFF"
-                app:layout_constraintTop_toBottomOf="@id/statusCardView"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <!-- Result Card -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/resultCardView"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginTop="8dp"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="#D3D3D3"
-                app:layout_constraintTop_toBottomOf="@id/ldrChart"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
-
-                <TextView
-                    android:id="@+id/resultTextView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Créatinine: 0.00 mg/dL"
-                    android:textSize="20dp"
-                    android:textColor="#000000"
-                    android:padding="12dp"
-                    android:background="#D3D3D3"
-                    android:textAlignment="center" />
-            </androidx.cardview.widget.CardView>
-
-            <!-- Button Grid -->
-            <GridLayout
-                android:id="@+id/buttonGrid"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:columnCount="2"
-                android:rowCount="4"
-                android:alignmentMode="alignMargins"
-                android:layout_margin="16dp"
-                app:layout_constraintTop_toBottomOf="@id/resultCardView"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
-
-                <!-- Connexion -->
-                <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="8dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#D3D3D3">
-
+                    <!-- Legende -->
                     <LinearLayout
-                        android:id="@+id/connectButton"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
                         android:gravity="center"
-                        android:paddingTop="12dp"
-                        android:paddingBottom="12dp"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="?attr/selectableItemBackground">
+                        android:layout_marginTop="12dp">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/lau"
-                            android:scaleType="fitCenter"
-                            android:contentDescription="Connexion" />
-
+                        <View
+                            android:layout_width="16dp"
+                            android:layout_height="4dp"
+                            android:background="@color/ir_purple_400" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Connexion"
-                            android:textColor="#000000"
-                            android:textSize="14sp"
-                            android:layout_marginTop="8dp" />
+                            android:text="Spectro"
+                            android:textSize="13sp"
+                            android:textColor="@color/ir_text_muted"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="24dp" />
+
+                        <View
+                            android:layout_width="16dp"
+                            android:layout_height="4dp"
+                            android:background="@color/ir_teal_400" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Electro"
+                            android:textSize="13sp"
+                            android:textColor="@color/ir_text_muted"
+                            android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- SECTION DERNIERES MESURES -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="12dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/section_last"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/ir_text_title" />
+
+                <TextView
+                    android:id="@+id/historyLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:minHeight="48dp"
+                    android:padding="12dp"
+                    android:text="Historique"
+                    android:textColor="@color/ir_purple_400"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="18dp"
+                android:layout_marginEnd="18dp"
+                android:layout_marginBottom="18dp">
+
+                <!-- Item Spectro -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/ir_card_bg">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="16dp">
+                        <View
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:background="@drawable/bg_dot_spectro"
+                            android:layout_marginStart="4dp" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="16dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/spectro_name"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/ir_text_title" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Aujourd hui - 11:04"
+                                android:textSize="13sp"
+                                android:textColor="@color/ir_text_muted" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvLastSpectro"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="247 uM"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/ir_ok_text" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Item Electro -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/ir_card_bg">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="16dp">
+                        <View
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:background="@drawable/bg_dot_electro"
+                            android:layout_marginStart="4dp" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="16dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/electro_name"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/ir_text_title" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Aujourd hui - 11:04"
+                                android:textSize="13sp"
+                                android:textColor="@color/ir_text_muted" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvLastElectro"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="231 uM"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/ir_ok_text" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- STATS 2x2 CLEAN -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:layout_marginStart="18dp"
+                android:layout_marginEnd="18dp"
+                android:layout_marginBottom="18dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/stat_fused" android:textSize="13sp"
+                        android:textColor="@color/ir_purple_400" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvFused" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="237" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/ir_text_title"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/stat_absorbance" android:textSize="13sp"
+                        android:textColor="@color/ir_purple_400" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvAbsorbance" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0.0821" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/ir_text_title"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/stat_ldr" android:textSize="13sp"
+                        android:textColor="@color/ir_purple_400" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvLdrRaw" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="2847" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/ir_text_title"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/stat_we" android:textSize="13sp"
+                        android:textColor="@color/ir_purple_400" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvWeRaw" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="1215" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/ir_text_title"/>
+                </LinearLayout>
+            </GridLayout>
+
+            <!-- STATUS MESSAGE -->
+            <TextView
+                android:id="@+id/chatbotTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/connect_wifi"
+                android:textSize="15sp"
+                android:textColor="@color/ir_text_muted"
+                android:textAlignment="center"
+                android:layout_marginBottom="20dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp" />
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/ir_purple_400"
+                android:visibility="gone"
+                android:layout_marginBottom="20dp" />
+
+            <!-- BOUTONS ACTIONS 2x2 -->
+            <GridLayout
+                android:id="@+id/gridActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:layout_marginStart="18dp"
+                android:layout_marginEnd="18dp">
+
+                <!-- Mesurer -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/calibrateButton"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="6dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="@color/white">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_play"
+                            app:tint="@color/ir_text_title" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/btn_mesurer" android:textSize="17sp"
+                            android:textStyle="bold" android:textColor="@color/ir_text_title"
+                            android:layout_marginStart="12dp" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Arreter / Connexion -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/stopButton"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="6dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="@color/white">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:id="@+id/ivStop"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_wifi"
+                            app:tint="@color/ir_text_title" />
+                        <TextView
+                            android:id="@+id/tvStop"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/btn_connexion"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/ir_text_title"
+                            android:layout_marginStart="12dp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <!-- Calibrer -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/connectButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="64dp"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="8dp"
+                    android:layout_margin="6dp"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="2dp"
-                    app:cardBackgroundColor="#D3D3D3">
-
+                    app:cardBackgroundColor="@color/white">
                     <LinearLayout
-                        android:id="@+id/calibrateButton"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:orientation="vertical"
                         android:gravity="center"
-                        android:paddingTop="12dp"
-                        android:paddingBottom="12dp"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="?attr/selectableItemBackground">
-
+                        android:orientation="horizontal">
                         <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calibrer"
-                            android:scaleType="fitCenter"
-                            android:contentDescription="Calibrer" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Calibrer"
-                            android:textColor="#000000"
-                            android:textSize="14sp"
-                            android:layout_marginTop="8dp" />
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_signal"
+                            app:tint="@color/ir_text_title" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/btn_calibrer" android:textSize="17sp"
+                            android:textStyle="bold" android:textColor="@color/ir_text_title"
+                            android:layout_marginStart="12dp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Réinitialiser -->
+                <!-- Calibration -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/calibrationButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="64dp"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="8dp"
+                    android:layout_margin="6dp"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="2dp"
-                    app:cardBackgroundColor="#D3D3D3">
-
+                    app:cardBackgroundColor="@color/white">
                     <LinearLayout
-                        android:id="@+id/resetChartButton"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:orientation="vertical"
                         android:gravity="center"
-                        android:paddingTop="12dp"
-                        android:paddingBottom="12dp"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="?attr/selectableItemBackground">
-
+                        android:orientation="horizontal">
                         <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/rein"
-                            android:scaleType="fitCenter"
-                            android:contentDescription="Réinitialiser" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Réinitialiser"
-                            android:textColor="#000000"
-                            android:textSize="14sp"
-                            android:layout_marginTop="8dp" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-                <!-- Historique -->
-                <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="8dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#D3D3D3">
-
-                    <LinearLayout
-                        android:id="@+id/historyButton"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:gravity="center"
-                        android:paddingTop="12dp"
-                        android:paddingBottom="12dp"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="?attr/selectableItemBackground">
-
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/his"
-                            android:scaleType="fitCenter"
-                            android:contentDescription="Historique" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Historique"
-                            android:textColor="#000000"
-                            android:textSize="14sp"
-                            android:layout_marginTop="8dp" />
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_refresh"
+                            app:tint="@color/ir_text_title" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/btn_calibration" android:textSize="17sp"
+                            android:textStyle="bold" android:textColor="@color/ir_text_title"
+                            android:layout_marginStart="12dp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
             </GridLayout>
-        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </LinearLayout>
     </ScrollView>
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/chatbotMicButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:contentDescription="Activer le microphone du chatbot"
-        android:layout_margin="16dp"
-        app:srcCompat="@drawable/mic_icon"
-        app:backgroundTint="#2E2D2D"
-        app:tint="#FFFFFF"
+    <!-- BOTTOM NAV -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:orientation="horizontal"
+        android:background="@color/ir_nav_bg"
+        android:gravity="center"
+        android:elevation="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout android:id="@+id/navHome"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:clickable="true" android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp"
+                android:src="@drawable/ic_home"
+                app:tint="@color/ir_nav_active"
+                android:contentDescription="@string/nav_home" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/nav_home" android:textSize="13sp"
+                android:textStyle="bold" android:textColor="@color/ir_nav_active" android:layout_marginTop="3dp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/navTrends"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:clickable="true" android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp"
+                android:src="@drawable/ic_chart"
+                app:tint="@color/ir_nav_inactive"
+                android:contentDescription="@string/nav_trends" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/nav_trends" android:textSize="13sp"
+                android:textColor="@color/ir_nav_inactive" android:layout_marginTop="3dp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.3"
+            android:visibility="invisible" />
+
+        <LinearLayout android:id="@+id/historyButton"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:clickable="true" android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp"
+                android:src="@drawable/ic_history"
+                app:tint="@color/ir_nav_inactive"
+                android:contentDescription="@string/nav_history" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/nav_history" android:textSize="13sp"
+                android:textColor="@color/ir_nav_inactive" android:layout_marginTop="3dp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/navProfile"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:clickable="true" android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp"
+                android:src="@drawable/ic_profile"
+                app:tint="@color/ir_nav_inactive"
+                android:contentDescription="@string/nav_profile" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/nav_profile" android:textSize="13sp"
+                android:textColor="@color/ir_nav_inactive" android:layout_marginTop="3dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/resetChartButton"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:background="@drawable/bg_fab"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="18dp"
+        app:layout_constraintTop_toTopOf="@id/bottomNav"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:contentDescription="@string/nav_add_desc">
+        <ImageView android:layout_width="36dp" android:layout_height="36dp"
+            android:layout_gravity="center"
+            android:src="@android:drawable/ic_input_add"
+            app:tint="@color/white"
+            android:contentDescription="@string/nav_add_desc" />
+    </FrameLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,9 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.IR" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/ir_purple_400</item>
+        <item name="colorPrimaryVariant">@color/ir_purple_600</item>
+        <item name="colorOnPrimary">@color/ir_text_on_primary</item>
+        <item name="colorSecondary">@color/ir_teal_400</item>
+        <item name="colorSurface">@color/ir_surface</item>
+        <item name="colorOnSurface">@color/ir_text_title</item>
+        <item name="android:colorBackground">@color/ir_bg</item>
+        <item name="android:statusBarColor">@color/ir_bg</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:navigationBarColor">@color/ir_nav_bg</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
     </style>
-
-    <style name="Theme.IR" parent="Base.Theme.IR" />
+    <style name="Theme.IR" parent="Base.Theme.IR"/>
 </resources>

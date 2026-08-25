@@ -1,3 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App -->
     <string name="app_name">iR</string>
+    <string name="logo_desc">Logo iR</string>
+    <string name="app_subtitle">Mesure de créatinine</string>
+    <string name="welcome_greeting">Bonjour</string>
+    <string name="today_date">Lundi 22 juin</string>
+
+    <!-- Score -->
+    <string name="score_label">SCORE RENAL iR</string>
+    <string name="score_normal">Valeur normale</string>
+    <string name="score_warn">À surveiller</string>
+    <string name="score_high">Alerte</string>
+    <string name="score_critical">Suspicion IRC</string>
+
+    <!-- Sections -->
+    <string name="section_realtime">Mesures en temps reel</string>
+    <string name="section_last">Dernieres mesures</string>
+    <string name="section_see_all">Voir tout</string>
+
+    <!-- Stats -->
+    <string name="stat_fused">Score rénal</string>
+    <string name="stat_absorbance">Absorbance</string>
+    <string name="stat_ldr">LDR brut</string>
+    <string name="stat_we">WE brut</string>
+    <string name="unit_um">uM</string>
+
+    <!-- Capteurs -->
+    <string name="spectro_name">Spectrophotometrie</string>
+    <string name="electro_name">Electrochimie</string>
+
+    <!-- Boutons -->
+    <string name="btn_mesurer">Mesurer</string>
+    <string name="btn_mesurer_desc">Lancer la mesure</string>
+    <string name="btn_arreter">Arreter</string>
+    <string name="btn_arreter_desc">Arreter la mesure</string>
+    <string name="btn_connexion">Connexion</string>
+    <string name="btn_connected">Connecte</string>
+    <string name="btn_calibrer">Calibrer blanc</string>
+    <string name="btn_calibration">Calibration</string>
+    <string name="btn_reset_ir">Reset iR</string>
+    <string name="btn_reset_ir_desc">Redemarrer le dispositif iR</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_trends">Tendances</string>
+    <string name="nav_add_desc">Reinitialiser</string>
+    <string name="nav_history">Historique</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Status mesure -->
+    <string name="measuring_status">Mesure en cours… (2 min)</string>
+    <string name="connect_wifi">Connectez-vous au WiFi iR pour commencer</string>
+
+    <!-- Historique -->
+    <string name="history_title">Historique des mesures</string>
+    <string name="history_empty">Aucune mesure enregistree.</string>
+    <string name="history_back_desc">Retour</string>
+    <string name="history_export_desc">Exporter en PDF</string>
+
+    <!-- Tendances -->
+    <string name="trends_chart_label">Score Renal</string>
+    <string name="trends_no_data">--</string>
+    <string name="trends_alert_drop">Attention : Baisse detectee</string>
+    <string name="trends_alert_stable">Etat stable</string>
+    <string name="trends_alert_analyzing">Stabilite en cours d analyse</string>
+    <string name="trends_stat_avg">Moyenne</string>
+    <string name="trends_stat_max">Maximum</string>
+    <string name="trends_stat_min">Minimum</string>
+    <string name="trends_title">Tendances</string>
+    <string name="trends_chart_section">Evolution du score renal</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Depistage renal a domicile</string>
+    <string name="splash_version">v2.2 - iR 2025</string>
+
+    <!-- Patient -->
+    <string name="patient_title">Informations patient</string>
+    <string name="patient_name_label">Nom complet</string>
+    <string name="patient_age_label">Age</string>
+    <string name="patient_gender_label">Sexe</string>
+    <string name="patient_name_hint">Ex : KOUASSI Ama</string>
+    <string name="patient_age_hint">Ex : 45</string>
+    <string name="patient_gender_hint">Homme / Femme</string>
+    <string name="patient_save_btn">Commencer le depistage</string>
+
+    <!-- Crash -->
+    <string name="crash_title">Erreur iR</string>
+    <string name="crash_copy_btn">Copier le message</string>
+    <string name="crash_restart_btn">Relancer l application</string>
+    <string name="crash_copied">Copie ! Envoyez ce message pour diagnostiquer.</string>
 </resources>

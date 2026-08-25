@@ -33,11 +33,10 @@ public class PatientInfoActivity extends AppCompatActivity {
                 return;
             }
 
-            // Optionnel : tu peux stocker les infos dans des extras
+            // Sauvegarder dans la base de données
+            DatabaseHelper.getInstance(this).insertPatient(name, age, gender);
+
             Intent intent = new Intent(PatientInfoActivity.this, MainActivity.class);
-            intent.putExtra("patient_name", name);
-            intent.putExtra("patient_age", age);
-            intent.putExtra("patient_gender", gender);
             startActivity(intent);
             finish();
         });

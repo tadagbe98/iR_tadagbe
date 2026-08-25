@@ -1,5 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Palette iR v3.0 — Style Lueur -->
+    <!-- Violet principal -->
+    <color name="ir_purple_50">#EEEDFE</color>
+    <color name="ir_purple_100">#CECBF6</color>
+    <color name="ir_purple_200">#AFA9EC</color>
+    <color name="ir_purple_400">#7F77DD</color>
+    <color name="ir_purple_600">#534AB7</color>
+    <color name="ir_purple_800">#3C3489</color>
+    <color name="ir_purple_900">#26215C</color>
+    <color name="ir_primary_dark">#3C3489</color>
+    <!-- Teal (electrochimie) -->
+    <color name="ir_teal_50">#E1F5EE</color>
+    <color name="ir_teal_200">#5DCAA5</color>
+    <color name="ir_teal_400">#1D9E75</color>
+    <color name="ir_teal_600">#0F6E56</color>
+    <color name="ir_teal_800">#085041</color>
+    <!-- Etats cliniques -->
+    <color name="ir_ok_bg">#E1F5EE</color>
+    <color name="ir_ok_text">#085041</color>
+    <color name="ir_warn_bg">#FAEEDA</color>
+    <color name="ir_warn_text">#633806</color>
+    <color name="ir_danger_bg">#FCEBEB</color>
+    <color name="ir_danger_text">#791F1F</color>
+    <!-- Fond et surfaces -->
+    <color name="ir_bg">#F4F3FE</color>
+    <color name="ir_surface">#FFFFFF</color>
+    <color name="ir_card_bg">#FFFFFF</color>
+    <color name="ir_stat_bg">#F4F3FE</color>
+    <!-- Textes -->
+    <color name="ir_text_title">#26215C</color>
+    <color name="ir_text_body">#3C3489</color>
+    <color name="ir_text_muted">#AFA9EC</color>
+    <color name="ir_text_on_primary">#FFFFFF</color>
+    <!-- Nav -->
+    <color name="ir_nav_bg">#FFFFFF</color>
+    <color name="ir_nav_inactive">#AFA9EC</color>
+    <color name="ir_nav_active">#7F77DD</color>
+    <!-- Divers -->
+    <color name="ir_divider">#EEEDFE</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

@@ -1,43 +1,52 @@
 package com.example.ir;
 
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
-import android.widget.ListView;
-import androidx.appcompat.app.AppCompatActivity;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.TextView;
 
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import java.util.List;
-import java.util.Locale;
 
 public class HistoryActivity extends AppCompatActivity {
 
-    private ListView historyListView;
-    private DatabaseHelper databaseHelper;
+    private RecyclerView    historyRecyclerView;
+    private TextView        emptyView;
+    private ImageButton     exportPdfBtn;
+    private List<DataRecord> records;
+    private PatientRecord   patient;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_history);
 
-        historyListView = findViewById(R.id.historyListView);
-        databaseHelper = new DatabaseHelper(this);
+        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.ir_primary_dark));
 
-        List<DataRecord> records = databaseHelper.getAllData();  // Méthode à implémenter pour récupérer toutes les données
+        historyRecyclerView = findViewById(R.id.historyRecyclerView);
+        emptyView           = findViewById(R.id.emptyView);
+        exportPdfBtn        = findViewById(R.id.exportPdfBtn);
 
-        List<String> displayList = new ArrayList<>();
+        findViewById(R.id.backBtn).setOnClickListener(v -> finish());
 
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault());
+        DatabaseHelper db = DatabaseHelper.getInstance(this);
+        records = db.getAllData();
+        patient = db.getPatient();
 
-        for (DataRecord record : records) {
-            String dateStr = sdf.format(new Date(record.getTimestamp()));
-            displayList.add("Valeur : " + record.getData() + "  -  Date : " + dateStr);
+        if (records.isEmpty()) {
+            historyRecyclerView.setVisibility(View.GONE);
+            emptyView.setVisibility(View.VISIBLE);
+        } else {
+            historyRecyclerView.setVisibility(View.VISIBLE);
+            emptyView.setVisibility(View.GONE);
+            historyRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+            historyRecyclerView.setAdapter(new HistoryAdapter(records));
         }
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1, displayList);
-
-        historyListView.setAdapter(adapter);
+        exportPdfBtn.setOnClickListener(v -> PdfExporter.export(this, records, patient));
     }
 }

@@ -2,15 +2,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.example.ir">
-    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-
-
-
-
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"/>
 
     <application
         android:allowBackup="true"
@@ -24,26 +25,44 @@
         android:theme="@style/Theme.IR"
         tools:targetApi="31">
 
-        <!-- Écran principal (MainActivity) -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="true" />
-
-        <!-- Écran des infos patient -->
-        <activity
-            android:name=".PatientInfoActivity"
-            android:exported="true" />
-
-        <!-- Splash screen = activité de lancement -->
-        <activity
-            android:name=".SplashActivity"
-            android:exported="true">
+        <activity android:name=".SplashActivity" android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
 
-    </application>
+        <activity android:name=".PatientInfoActivity" android:exported="false"/>
 
+        <activity android:name=".MainActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
+
+        <activity android:name=".HistoryActivity" android:exported="false"
+            android:parentActivityName=".MainActivity"/>
+
+        <!--
+            TrendsActivity et ProfileActivity : a creer si elles
+            n existent pas encore dans ton projet Java.
+            Si elles existent deja, ces declarations sont correctes.
+            Si elles n existent PAS, supprime ces 2 lignes ET
+            retire leurs appels dans MainActivity (deja remplaces
+            par Toast dans la derniere version).
+        -->
+        <activity android:name=".TrendsActivity" android:exported="false"
+            android:parentActivityName=".MainActivity"/>
+
+        <activity android:name=".ProfileActivity" android:exported="false"
+            android:parentActivityName=".MainActivity"/>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
 </manifest>
