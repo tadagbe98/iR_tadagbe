@@ -1,0 +1,195 @@
+// ============================================================
+//  Dispositif iR - Firmware ESP32 HYBRIDE v2.2
+//  Spectrophotometrie (LED + LDR) + Electrochimie (electrodes)
+//  Auteur : MASSOLOKONON Tadagbe Landry - CERCO 2025
+// ============================================================
+
+#include <WiFi.h>
+#include <WebServer.h>
+#include <math.h>
+
+// ─── BROCHES ──────────────────────────────────────────────
+#define PIN_LED         33
+#define PIN_LDR         34
+#define PIN_WE          32
+#define PIN_RESET_BTN   25
+
+// ─── WIFI ─────────────────────────────────────────────────
+const char* SSID     = "iR";
+const char* PASSWORD = "ir123456";
+WebServer   server(80);
+
+// ─── PARAMETRES DE MESURE ─────────────────────────────────
+const int N_READINGS        = 15;
+const int BLINK_INTERVAL_MS = 500;
+const int BLINK_TOTAL       = 240; // 2 minutes (240 ticks de 500ms)
+
+// ─── CALIBRATION SPECTROPHOTOMETRIE ───────────────────────
+float SPECTRO_PENTE     = 1200.0f; 
+float SPECTRO_INTERCEPT =   10.0f; 
+float ldr_blanc         =    0.0f;
+float optique_bruit     =    0.0f;
+bool  calibrated        =  false;
+
+// ─── CALIBRATION ELECTROCHIMIE ────────────────────────────
+float ELECTRO_OFFSET      = 520.0f;  // Valeur par défaut
+float ELECTRO_SENSITIVITE =   3.48f; 
+
+// ─── ETAT ─────────────────────────────────────────────────
+volatile bool blinkActive   = false;
+int           blinkCount    = 0;
+unsigned long lastBlinkTime = 0;
+bool          ledState      = false;
+
+float lastSpectroConc = 0.0f;
+float lastElectroConc = 0.0f;
+float lastFusedConc   = 0.0f;
+float lastAbsorbance  = 0.0f;
+int   lastLDRRaw      = 0;
+int   lastWERaw       = 0;
+
+// ─── ADC : LECTURE MEDIANE ────────────────────────────────
+int lireMediane(int pin, int n) {
+  int vals[n];
+  for (int i = 0; i < n; i++) { vals[i] = analogRead(pin); delay(4); }
+  for (int i = 1; i < n; i++) {
+    int k = vals[i], j = i - 1;
+    while (j >= 0 && vals[j] > k) { vals[j + 1] = vals[j]; j--; }
+    vals[j + 1] = k;
+  }
+  return vals[n / 2];
+}
+
+// ─── MESURE SPECTRO ───────────────────────────────────────
+float mesurerSpectro() {
+  digitalWrite(PIN_LED, LOW); delay(30);
+  int bruit = lireMediane(PIN_LDR, N_READINGS);
+  optique_bruit = (float)bruit;
+
+  digitalWrite(PIN_LED, HIGH); delay(50);
+  int ldr_on = lireMediane(PIN_LDR, N_READINGS);
+  digitalWrite(PIN_LED, LOW);
+
+  int ldr_net = ldr_on - bruit;
+  if (ldr_net < 1) ldr_net = 1;
+  lastLDRRaw = ldr_net;
+
+  float absorbance = 0.0f;
+  if (calibrated && ldr_blanc > 0.0f) {
+    absorbance = log10f((float)ldr_blanc / (float)ldr_net);
+  } else {
+    absorbance = 1.0f - ((float)ldr_net / 4095.0f);
+  }
+  if (absorbance < 0.0f) absorbance = 0.0f;
+  lastAbsorbance = absorbance;
+
+  float conc = SPECTRO_PENTE * absorbance + SPECTRO_INTERCEPT;
+  lastSpectroConc = constrain(conc, 0.0f, 600.0f);
+  return lastSpectroConc;
+}
+
+// ─── MESURE ELECTRO ───────────────────────────────────────
+float mesurerElectro() {
+  delay(80);
+  int we_raw = lireMediane(PIN_WE, N_READINGS);
+  lastWERaw  = we_raw;
+
+  float conc = ((float)we_raw - ELECTRO_OFFSET) / ELECTRO_SENSITIVITE;
+  lastElectroConc = constrain(conc, 0.0f, 600.0f);
+  return lastElectroConc;
+}
+
+// ─── FUSION HYBRIDE (BASÉE SUR ELECTRO) ───────────────────
+void mesurerHybride() {
+  mesurerElectro();
+  mesurerSpectro();
+
+  // NOUVELLE RÈGLE v2.2 : La décision repose sur l'électrochimie
+  lastFusedConc = lastElectroConc;
+
+  Serial.printf("[iR v2.2] Electro=%.1f | Spectro=%.1f | Score=%.1f uM\n", 
+                lastElectroConc, lastSpectroConc, lastFusedConc);
+}
+
+// ─── ROUTES HTTP ──────────────────────────────────────────
+
+void handleMesure() {
+  mesurerHybride();
+  
+  // Nouveaux seuils v2.2
+  String statut;
+  if      (lastFusedConc >= 250.0f) statut = "normal";
+  else if (lastFusedConc >= 100.0f) statut = "a_surveiller";
+  else if (lastFusedConc >= 20.0f)  statut = "alerte";
+  else                              statut = "irc_suspicion";
+
+  String json = "{";
+  json += "\"spectro\":"      + String(lastSpectroConc, 2) + ",";
+  json += "\"electro\":"      + String(lastElectroConc, 2) + ",";
+  json += "\"fused\":"        + String(lastFusedConc,   2) + ",";
+  json += "\"ldr_raw\":"      + String(lastLDRRaw)         + ",";
+  json += "\"we_raw\":"       + String(lastWERaw)          + ",";
+  json += "\"absorbance\":"   + String(lastAbsorbance, 4)  + ",";
+  json += "\"statut\":\""     + statut                     + "\"";
+  json += "}";
+
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.send(200, "application/json", json);
+}
+
+// NOUVELLE FONCTION : CALIBRATION SYSTEME
+void handleCalibrationSysteme() {
+  // 1. Mesure du bruit optique (LED OFF)
+  digitalWrite(PIN_LED, LOW);
+  delay(100);
+  int bruitOptique = lireMediane(PIN_LDR, 30);
+  
+  // 2. Mesure du bruit électrochimique (Offset WE)
+  // On considère que l'utilisateur a mis de l'eau distillée ou cellule vide
+  int bruitElectro = lireMediane(PIN_WE, 40);
+  
+  // 3. Mise à jour des offsets
+  ELECTRO_OFFSET = (float)bruitElectro;
+  optique_bruit  = (float)bruitOptique;
+  
+  Serial.printf("[CALIB] Nouveaux Offsets : Optique=%d, Electro=%.1f\n", bruitOptique, ELECTRO_OFFSET);
+  
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.send(200, "text/plain", "OK:Calibration_Terminee");
+}
+
+void handleStartBlink() { blinkActive = true; blinkCount = 0; server.send(200, "text/plain", "OK:start"); }
+void handleStopBlink()  { blinkActive = false; server.send(200, "text/plain", "OK:stop"); }
+void handleReset()      { server.send(200, "text/plain", "OK:reset"); delay(300); ESP.restart(); }
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_LED, OUTPUT);
+  pinMode(PIN_RESET_BTN, INPUT_PULLUP);
+  analogReadResolution(12);
+  analogSetAttenuation(ADC_11db);
+
+  WiFi.softAP(SSID, PASSWORD);
+  server.on("/mesure", HTTP_GET, handleMesure);
+  server.on("/startBlink", HTTP_GET, handleStartBlink);
+  server.on("/stopBlink", HTTP_GET, handleStopBlink);
+  server.on("/calibration_systeme", HTTP_GET, handleCalibrationSysteme);
+  server.on("/reset", HTTP_GET, handleReset);
+  server.begin();
+  
+  Serial.println("[iR v2.2] Pret.");
+}
+
+void loop() {
+  server.handleClient();
+  if (blinkActive) {
+    unsigned long now = millis();
+    if (now - lastBlinkTime >= BLINK_INTERVAL_MS) {
+      lastBlinkTime = now;
+      ledState = !ledState;
+      digitalWrite(PIN_LED, ledState);
+      if (ledState) { mesurerHybride(); blinkCount++; }
+      if (blinkCount >= BLINK_TOTAL) { blinkActive = false; digitalWrite(PIN_LED, LOW); }
+    }
+  }
+}
